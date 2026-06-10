@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>سينما لايت هاوس — ضوء في عالم الأفلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Tajawal:wght@300;400;500;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#070710;
+  --deep:#0d0d1f;
+  --surface:#13132b;
+  --card:#161628;
+  --border:#252545;
+  --gold:#C8A96E;
+  --gold2:#e8c98e;
+  --blue:#3B2EFF;
+  --violet:#8A2BE2;
+  --white:#F2F0EC;
+  --muted:#7070A0;
+  --danger:#FF3B5C;
+  --green:#00E5A0;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--white);font-family:'Tajawal',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:70px;
+  background:linear-gradient(to bottom,rgba(7,7,16,.97) 0%,rgba(7,7,16,.6) 80%,transparent 100%);
+  backdrop-filter:blur(12px);
+  transition:background .3s;
+}
+.nav-logo{
+  font-family:'Cinzel',serif;font-size:1.35rem;font-weight:900;
+  color:var(--white);text-decoration:none;letter-spacing:3px;
+  display:flex;align-items:center;gap:.6rem;
+}
+.nav-logo .lighthouse-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  clip-path:polygon(50% 0%,80% 30%,100% 100%,0% 100%,20% 30%);
+  position:relative;
+  animation:glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{filter:drop-shadow(0 0 6px var(--gold))}
+  50%{filter:drop-shadow(0 0 18px var(--gold2))}
+}
+.nav-logo span{color:var(--gold)}
+.nav-center{display:flex;gap:2.5rem;list-style:none}
+.nav-center a{
+  color:var(--muted);text-decoration:none;font-size:.88rem;
+  font-weight:600;letter-spacing:.5px;transition:color .2s;position:relative;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);transform:scaleX(0);
+  transition:transform .2s;transform-origin:right;
+}
+.nav-center a:hover{color:var(--white)}
+.nav-center a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-center a.active{color:var(--gold)}
+.nav-center a.active::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:40px;
+  padding:.4rem 1rem;transition:border-color .2s,background .2s;
+}
+.search-box:focus-within{border-color:var(--gold);background:rgba(200,169,110,.07)}
+.search-box input{
+  background:none;border:none;outline:none;
+  color:var(--white);font-family:'Tajawal',sans-serif;
+  font-size:.88rem;width:160px;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box button{background:none;border:none;cursor:pointer;color:var(--gold);font-size:.95rem;padding:0;line-height:1}
+.btn-sub{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;border:none;border-radius:30px;
+  padding:.45rem 1.3rem;font-family:'Tajawal',sans-serif;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:opacity .2s,transform .15s;letter-spacing:.5px;
+}
+.btn-sub:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-backdrop{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,#1a0f3a 0%,var(--void) 70%);
+}
+/* Lighthouse beam */
+.beam{
+  position:absolute;top:0;right:15%;
+  width:3px;height:100vh;
+  background:linear-gradient(to bottom,rgba(200,169,110,.9),rgba(200,169,110,.2),transparent);
+  transform-origin:top center;
+  animation:sweep 8s ease-in-out infinite;
+  filter:blur(1px);
+}
+.beam::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:60px solid transparent;
+  border-right:60px solid transparent;
+  border-top:100vh solid rgba(200,169,110,.04);
+  filter:blur(4px);
+}
+@keyframes sweep{
+  0%,100%{transform:rotate(-15deg);opacity:.7}
+  50%{transform:rotate(15deg);opacity:1}
+}
+.hero-noise{
+  position:absolute;inset:0;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 6rem;max-width:850px;
+  animation:heroIn 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes heroIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.75rem;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;
+  padding:.4rem 1rem;border:1px solid rgba(200,169,110,.3);border-radius:30px;
+  background:rgba(200,169,110,.07);
+}
+.hero-h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.5rem,5.5vw,4.8rem);
+  font-weight:900;line-height:1.08;
+  margin-bottom:1.5rem;
+  letter-spacing:1px;
+}
+.hero-h1 .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);
+  line-height:1.8;max-width:520px;margin-bottom:2.5rem;
+  font-weight:400;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;border-radius:6px;
+  padding:.85rem 2rem;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:800;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;letter-spacing:.5px;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(200,169,110,.35)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;
+  color:var(--white);border:1px solid var(--border);border-radius:6px;
+  padding:.85rem 2rem;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  transition:border-color .2s,color .2s;text-decoration:none;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  color:var(--gold);display:block;line-height:1;
+}
+.stat-lbl{font-size:.78rem;color:var(--muted);letter-spacing:1px;margin-top:.3rem;display:block}
+
+/* Floating movie cards in hero */
+.hero-movies{
+  position:absolute;right:0;top:0;bottom:0;width:45%;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden;
+}
+.float-cards{
+  position:relative;width:360px;height:480px;
+}
+.float-card{
+  position:absolute;border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.8);
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .3s;
+}
+.float-card img{width:100%;height:100%;object-fit:cover;display:block}
+.float-card:nth-child(1){
+  width:200px;height:290px;top:50px;right:80px;
+  transform:rotate(6deg);
+  animation:float1 6s ease-in-out infinite;
+  background:var(--surface);
+}
+.float-card:nth-child(2){
+  width:170px;height:250px;top:130px;right:280px;
+  transform:rotate(-4deg);z-index:2;
+  animation:float2 8s ease-in-out infinite;
+  background:var(--card);
+}
+.float-card:nth-child(3){
+  width:140px;height:200px;bottom:60px;right:60px;
+  transform:rotate(2deg);z-index:3;
+  animation:float3 7s ease-in-out infinite;
+  background:var(--surface);
+}
+@keyframes float1{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-15px)}}
+@keyframes float2{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-10px)}}
+@keyframes float3{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 3rem}
+.section-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2.5rem;
+}
+.section-hd-left{display:flex;align-items:baseline;gap:1rem}
+.section-title{
+  font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;
+  letter-spacing:1px;
+}
+.section-badge{
+  font-size:.7rem;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;color:var(--void);
+  background:var(--gold);border-radius:3px;
+  padding:.2rem .6rem;
+}
+.see-all{
+  font-size:.78rem;letter-spacing:1.5px;font-weight:700;
+  text-transform:uppercase;color:var(--gold);
+  text-decoration:none;transition:opacity .2s;display:flex;align-items:center;gap:.3rem;
+}
+.see-all:hover{opacity:.7}
+
+/* ── MOVIE ROW (horizontal scroll) ── */
+.row-wrap{overflow:hidden;position:relative}
+.row-wrap::after{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:80px;
+  background:linear-gradient(to right,var(--void),transparent);
+  pointer-events:none;z-index:5;
+}
+.row-wrap::before{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:80px;
+  background:linear-gradient(to left,var(--void),transparent);
+  pointer-events:none;z-index:5;
+}
+.movies-row{
+  display:flex;gap:1.2rem;overflow-x:auto;padding:1rem .5rem 2rem;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  scroll-snap-type:x mandatory;
+}
+.movies-row::-webkit-scrollbar{height:4px}
+.movies-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MOVIE CARD ── */
+.mcard{
+  flex:0 0 175px;scroll-snap-align:start;
+  background:var(--card);border-radius:12px;overflow:hidden;
+  cursor:pointer;border:1px solid var(--border);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;
+  position:relative;
+}
+.mcard:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 25px 50px rgba(0,0,0,.7),0 0 0 1px rgba(200,169,110,.3);
+  border-color:rgba(200,169,110,.3);
+  z-index:10;
+}
+.mcard-poster{
+  width:100%;aspect-ratio:2/3;object-fit:cover;display:block;
+  background:var(--surface);
+}
+.mcard-poster-ph{
+  width:100%;aspect-ratio:2/3;
+  background:linear-gradient(135deg,var(--surface),var(--card));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:var(--border);
+}
+/* watermark on poster */
+.mcard-watermark{
+  position:absolute;top:8px;right:8px;
+  background:rgba(7,7,16,.75);backdrop-filter:blur(6px);
+  border:1px solid rgba(200,169,110,.35);border-radius:5px;
+  padding:.18rem .55rem;font-size:.58rem;font-weight:800;
+  color:var(--gold);letter-spacing:.8px;z-index:4;
+  text-transform:uppercase;pointer-events:none;
+}
+/* genre tag on poster */
+.mcard-genre-tag{
+  position:absolute;top:8px;left:8px;
+  background:rgba(59,46,255,.75);backdrop-filter:blur(6px);
+  border:1px solid rgba(138,43,226,.5);border-radius:5px;
+  padding:.18rem .55rem;font-size:.6rem;font-weight:700;
+  color:#d0c8ff;letter-spacing:.5px;z-index:4;pointer-events:none;
+}
+/* views badge */
+.mcard-views{
+  position:absolute;bottom:96px;left:8px;
+  background:rgba(0,0,0,.7);border-radius:4px;
+  padding:.15rem .45rem;font-size:.6rem;color:#aaa;
+  z-index:4;pointer-events:none;display:flex;align-items:center;gap:.25rem;
+}
+.mcard-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.97) 0%,rgba(7,7,16,.55) 45%,transparent 68%);
+  opacity:0;transition:opacity .3s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;
+}
+.mcard:hover .mcard-overlay{opacity:1}
+.mcard-play{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;margin:0 auto .7rem;
+  box-shadow:0 0 20px rgba(200,169,110,.5);
+}
+.mcard-info{padding:.75rem .8rem .8rem}
+.mcard-title{
+  font-size:.84rem;font-weight:700;line-height:1.35;
+  margin-bottom:.35rem;
+  overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  min-height:2.3rem;
+}
+.mcard-meta{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.mcard-year{font-size:.72rem;color:var(--muted)}
+.mcard-rating{
+  display:flex;align-items:center;gap:.2rem;
+  font-size:.78rem;font-weight:700;color:var(--gold);
+}
+.mcard-rating svg{width:10px;height:10px;fill:var(--gold)}
+/* extra row: genre + views */
+.mcard-extra{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:.3rem;gap:.3rem;
+}
+.mcard-genre-lbl{
+  font-size:.65rem;font-weight:700;color:#9090cc;
+  background:rgba(59,46,255,.12);border:1px solid rgba(59,46,255,.25);
+  border-radius:4px;padding:.1rem .4rem;
+}
+.mcard-views-lbl{
+  font-size:.65rem;color:var(--muted);
+  display:flex;align-items:center;gap:.2rem;
+}
+
+/* ── GRID VIEW ── */
+.movies-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:1.5rem;
+}
+
+/* ── GENRE PILLS ── */
+.genres-scroll{
+  display:flex;gap:.75rem;overflow-x:auto;padding-bottom:.5rem;
+  margin-bottom:2rem;scrollbar-width:none;
+}
+.genres-scroll::-webkit-scrollbar{display:none}
+.genre-pill{
+  flex:0 0 auto;padding:.45rem 1.2rem;
+  border-radius:30px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.genre-pill:hover{border-color:var(--gold);color:var(--gold)}
+.genre-pill.active{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* ── FEATURED (big card) ── */
+.featured-section{padding:3rem}
+.featured-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto;gap:1.5rem;
+}
+.featured-main{
+  grid-column:1/3;grid-row:1/3;
+  border-radius:16px;overflow:hidden;position:relative;cursor:pointer;
+  aspect-ratio:16/10;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+}
+.featured-main:hover{transform:scale(1.01);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.featured-main img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-main-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.95) 0%,rgba(7,7,16,.4) 50%,transparent 75%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;
+}
+.featured-main-title{
+  font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;
+  margin-bottom:.5rem;
+}
+.featured-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.featured-rating{color:var(--gold);font-weight:700;font-size:.9rem}
+.featured-year,.featured-genre{color:var(--muted);font-size:.85rem}
+.featured-sub{
+  grid-column:3;border-radius:16px;overflow:hidden;
+  position:relative;cursor:pointer;background:var(--card);
+  border:1px solid var(--border);transition:transform .25s,box-shadow .25s;
+}
+.featured-sub:hover{transform:scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.featured-sub img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-sub-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.9),transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;
+}
+.featured-sub-title{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+
+/* ── PRICING ── */
+#pricing{padding:6rem 3rem;background:linear-gradient(to bottom,var(--void),#0d0820,var(--void))}
+.pricing-eyebrow{
+  text-align:center;font-size:.75rem;letter-spacing:4px;
+  font-weight:700;text-transform:uppercase;color:var(--gold);
+  margin-bottom:.8rem;
+}
+.pricing-title{
+  font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;text-align:center;margin-bottom:.8rem;
+}
+.pricing-sub{
+  text-align:center;color:var(--muted);font-size:1rem;
+  max-width:500px;margin:0 auto 4rem;line-height:1.7;
+}
+.pricing-toggle{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin-bottom:3.5rem;
+}
+.toggle-label{font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer}
+.toggle-label.active{color:var(--white)}
+.toggle-switch{
+  position:relative;width:52px;height:28px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:30px;cursor:pointer;transition:background .3s;
+}
+.toggle-switch.on{background:linear-gradient(135deg,var(--blue),var(--violet))}
+.toggle-knob{
+  position:absolute;top:3px;right:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--white);transition:right .3s;
+}
+.toggle-switch.on .toggle-knob{right:calc(100% - 23px)}
+.save-badge{
+  background:var(--green);color:#000;font-size:.7rem;
+  font-weight:800;padding:.2rem .6rem;border-radius:20px;
+  letter-spacing:.5px;
+}
+.plans{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;max-width:1000px;margin:0 auto;
+}
+.plan{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:2.5rem 2rem;position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.plan.featured-plan{
+  border-color:var(--gold);
+  background:linear-gradient(160deg,#161628,#1c1535);
+  box-shadow:0 0 0 1px rgba(200,169,110,.2),0 20px 50px rgba(59,46,255,.15);
+}
+.plan-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-size:.72rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:.3rem 1.2rem;border-radius:20px;white-space:nowrap;
+}
+.plan-name{
+  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:.4rem;color:var(--muted);letter-spacing:1px;
+}
+.plan.featured-plan .plan-name{color:var(--gold)}
+.plan-price{
+  font-family:'Cinzel',serif;margin:1rem 0;
+  display:flex;align-items:baseline;gap:.3rem;
+}
+.plan-amount{font-size:3rem;font-weight:900;line-height:1}
+.plan-currency{font-size:1.2rem;color:var(--muted);margin-top:.5rem}
+.plan-period{font-size:.85rem;color:var(--muted)}
+.plan-divider{height:1px;background:var(--border);margin:1.5rem 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem}
+.plan-features li{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.9rem;color:var(--muted);
+}
+.plan-features li.included{color:var(--white)}
+.feature-check{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+}
+.feature-check.yes{background:rgba(0,229,160,.15);color:var(--green)}
+.feature-check.no{background:rgba(255,255,255,.05);color:var(--border)}
+.plan-cta{
+  width:100%;padding:.9rem;border-radius:8px;
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all .2s;letter-spacing:.5px;
+}
+.plan-cta.ghost{background:transparent;border:1px solid var(--border);color:var(--white)}
+.plan-cta.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.plan-cta.primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;
+}
+.plan-cta.primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:16px;max-width:780px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  transform:scale(.95) translateY(20px);transition:transform .3s;
+}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+.modal-banner{
+  width:100%;height:300px;object-fit:cover;
+  display:block;border-radius:16px 16px 0 0;
+  background:var(--surface);
+}
+.modal-body{padding:2rem}
+.modal-title{
+  font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  margin-bottom:.75rem;line-height:1.2;
+}
+.modal-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.mbadge{
+  padding:.3rem .85rem;border-radius:20px;
+  font-size:.75rem;font-weight:700;letter-spacing:.5px;
+}
+.mbadge-gold{background:rgba(200,169,110,.12);color:var(--gold);border:1px solid rgba(200,169,110,.3)}
+.mbadge-dark{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.mbadge-blue{background:rgba(59,46,255,.15);color:#9090ff;border:1px solid rgba(59,46,255,.3)}
+.modal-overview{color:#9090b0;line-height:1.85;font-size:.96rem}
+.modal-close-btn{
+  position:absolute;top:1rem;left:1rem;
+  background:rgba(0,0,0,.6);border:1px solid var(--border);
+  color:var(--white);border-radius:50%;width:38px;height:38px;
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close-btn:hover{background:var(--danger)}
+.modal-inner-wrap{position:relative}
+
+/* ── LOADER ── */
+.loader-wrap{display:flex;justify-content:center;align-items:center;padding:4rem;grid-column:1/-1}
+.spinner{
+  width:40px;height:40px;border-radius:50%;
+  border:3px solid var(--border);border-top-color:var(--gold);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:.75rem;
+  transform:translateY(100px);opacity:0;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  max-width:320px;
+}
+#toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.3rem}
+.toast-msg{font-size:.9rem;font-weight:600}
+
+/* ── FAQ ── */
+.faq-section{padding:5rem 3rem;max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:600;
+  text-align:right;padding:1.3rem 0;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:color .2s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-arrow{transition:transform .3s;color:var(--gold);font-size:.8rem;flex-shrink:0}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;
+  color:var(--muted);line-height:1.8;font-size:.95rem;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.3rem}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--deep);border-top:1px solid var(--border);
+  padding:4rem 3rem 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{font-size:1.2rem;margin-bottom:1rem;display:inline-flex}
+.footer-brand p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:280px}
+.footer-col h4{
+  font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col ul a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s}
+.footer-col ul a:hover{color:var(--white)}
+.footer-bottom{
+  padding-top:2rem;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:.82rem;
+}
+.footer-socials{display:flex;gap:1rem}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;cursor:pointer;transition:border-color .2s,background .2s;
+  text-decoration:none;color:var(--muted);
+}
+.social-btn:hover{border-color:var(--gold);background:rgba(200,169,110,.1);color:var(--gold)}
+
+/* ── SUBSCRIBE MODAL ── */
+.sub-step{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;color:var(--muted);
+  transition:all .3s;flex-shrink:0;
+}
+.sub-step.active{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:var(--gold);color:#000}
+.sub-step.done{background:var(--green);border-color:var(--green);color:#000}
+.sub-field{margin-bottom:1rem}
+.sub-field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:.4rem;letter-spacing:.5px}
+.sub-field input{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:.75rem 1rem;color:var(--white);
+  font-family:'Tajawal',sans-serif;font-size:.95rem;outline:none;
+  transition:border-color .2s;
+}
+.sub-field input:focus{border-color:var(--gold)}
+.sub-next-btn{
+  width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;border-radius:8px;
+  padding:.85rem;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:800;cursor:pointer;
+  transition:filter .2s,transform .2s;margin-top:.5rem;
+}
+.sub-next-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.sub-back-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);border-radius:8px;padding:.85rem 1.2rem;
+  font-family:'Tajawal',sans-serif;font-size:.9rem;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.sub-back-btn:hover{border-color:var(--gold);color:var(--gold)}
+.pay-opt{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  background:var(--card);border:2px solid var(--border);
+  border-radius:12px;padding:1rem .8rem;cursor:pointer;
+  transition:border-color .2s,background .2s;text-align:center;
+}
+.pay-opt:hover{border-color:var(--gold)}
+.pay-opt.selected{border-color:var(--gold);background:rgba(200,169,110,.08)}
+.bank-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.45rem 0;border-bottom:1px solid var(--border);
+  font-size:.82rem;color:var(--muted);
+}
+.bank-row:last-child{border-bottom:none}
+.copyright-bar{
+  background:#050510;border-top:1px solid var(--border);
+  padding:1rem 3rem;text-align:center;
+  font-size:.75rem;color:var(--muted);letter-spacing:.5px;line-height:1.8;
+}
+.copyright-bar strong{color:var(--gold)}
+
+/* ── SECTION POSTER BANNER ── */
+.section-poster-banner{
+  position:relative;border-radius:16px;overflow:hidden;
+  height:220px;margin-bottom:2rem;cursor:pointer;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+}
+.section-poster-banner:hover{transform:scale(1.01);box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.section-poster-banner img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.section-poster-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,7,16,.95) 0%,rgba(7,7,16,.6) 50%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:2rem 2.5rem;
+}
+.spb-label{
+  font-size:.72rem;letter-spacing:3px;font-weight:700;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;
+}
+.spb-title{
+  font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;
+  line-height:1.2;margin-bottom:.7rem;max-width:400px;
+}
+.spb-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.spb-rating{color:var(--gold);font-weight:700;font-size:.95rem}
+.spb-year{color:var(--muted);font-size:.88rem}
+.spb-play{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;border-radius:6px;
+  padding:.6rem 1.4rem;font-family:'Tajawal',sans-serif;
+  font-size:.88rem;font-weight:800;cursor:pointer;margin-top:.9rem;
+  transition:transform .2s,box-shadow .2s;width:fit-content;
+}
+.spb-play:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,169,110,.4)}
+
+/* ── WALLET MODAL ── */
+.wallet-overlay{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.wallet-overlay.open{opacity:1;pointer-events:all}
+.wallet-box{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:20px;width:100%;max-width:460px;
+  max-height:92vh;overflow-y:auto;position:relative;
+  transform:scale(.95) translateY(20px);transition:transform .3s;
+}
+.wallet-overlay.open .wallet-box{transform:scale(1) translateY(0)}
+.wallet-header{
+  background:linear-gradient(135deg,#0d0d2e,#13132b);
+  border-radius:20px 20px 0 0;padding:2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wallet-close{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--white);border-radius:50%;width:36px;height:36px;
+  font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.wallet-close:hover{background:var(--danger)}
+.wallet-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem}
+.wallet-balance-card{
+  background:linear-gradient(135deg,#1a0f3a,#0f1a3a);
+  border:1px solid rgba(200,169,110,.25);border-radius:14px;
+  padding:1.6rem;margin:1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.wallet-balance-card::before{
+  content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,110,.12),transparent 70%);
+}
+.wbal-label{font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:.5rem}
+.wbal-amount{
+  font-family:'Cinzel',serif;font-size:2.8rem;font-weight:900;
+  color:var(--gold);line-height:1;margin-bottom:.3rem;
+}
+.wbal-currency{font-size:1rem;color:var(--gold2)}
+.wbal-status{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);
+  color:var(--green);border-radius:20px;padding:.3rem .9rem;
+  font-size:.75rem;font-weight:700;margin-top:.8rem;
+}
+.wallet-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 1.5rem 1.5rem;
+}
+.wact-btn{
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1rem;cursor:pointer;
+  transition:border-color .2s,background .2s;font-family:'Tajawal',sans-serif;
+}
+.wact-btn:hover{border-color:var(--gold);background:rgba(200,169,110,.06)}
+.wact-btn .wact-icon{font-size:1.5rem}
+.wact-btn .wact-label{font-size:.82rem;font-weight:700;color:var(--white)}
+.wact-btn .wact-sub{font-size:.72rem;color:var(--muted)}
+.wallet-section-title{
+  font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:2px;
+  color:var(--muted);text-transform:uppercase;
+  padding:0 1.5rem;margin-bottom:.8rem;
+}
+.wtx-list{padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.wtx-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem 1rem;
+}
+.wtx-left{display:flex;align-items:center;gap:.8rem}
+.wtx-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  flex-shrink:0;
+}
+.wtx-icon.in{background:rgba(0,229,160,.12);border:1px solid rgba(0,229,160,.2)}
+.wtx-icon.out{background:rgba(255,59,92,.1);border:1px solid rgba(255,59,92,.2)}
+.wtx-icon.refund{background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.2)}
+.wtx-desc{font-size:.85rem;font-weight:600;margin-bottom:.15rem}
+.wtx-date{font-size:.72rem;color:var(--muted)}
+.wtx-amount{font-family:'Cinzel',serif;font-size:.95rem;font-weight:700}
+.wtx-amount.in{color:var(--green)}
+.wtx-amount.out{color:var(--danger)}
+.wtx-amount.refund{color:var(--gold)}
+/* Sub status card */
+.wsub-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin:0 1.5rem 1.5rem;padding:1.2rem;
+}
+.wsub-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem}
+.wsub-plan{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--gold)}
+.wsub-badge{
+  background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);
+  color:var(--green);border-radius:20px;padding:.25rem .8rem;font-size:.72rem;font-weight:700;
+}
+.wsub-cancel-btn{
+  width:100%;background:transparent;border:1px solid rgba(255,59,92,.3);
+  color:var(--danger);border-radius:8px;padding:.65rem;
+  font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:700;
+  cursor:pointer;transition:background .2s;margin-top:.6rem;
+}
+.wsub-cancel-btn:hover{background:rgba(255,59,92,.1)}
+/* Withdraw modal */
+.withdraw-sheet{
+  position:absolute;inset:0;background:var(--deep);border-radius:20px;
+  padding:2rem;display:none;flex-direction:column;gap:1rem;z-index:10;
+}
+.withdraw-sheet.open{display:flex}
+
+/* ── WALLET NAV BTN ── */
+.wallet-nav-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.3);
+  color:var(--gold);border-radius:30px;padding:.4rem 1rem;
+  font-family:'Tajawal',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:background .2s;white-space:nowrap;
+}
+.wallet-nav-btn:hover{background:rgba(200,169,110,.2)}
+
+/* ── SEARCH PAGE ── */
+#searchSection{display:none;padding:3rem}
+.search-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2rem;
+}
+.close-search{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  border-radius:30px;padding:.4rem 1rem;cursor:pointer;
+  font-family:'Tajawal',sans-serif;font-size:.85rem;transition:all .2s;
+}
+.close-search:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .featured-grid{grid-template-columns:1fr 1fr}
+  .featured-main{grid-column:1/2}
+  .featured-sub:nth-child(2){grid-column:2}
+  .featured-sub:last-child{display:none}
+  .plans{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  #nav{padding:0 1.2rem}
+  .nav-center{display:none}
+  .hero-content{padding:0 1.5rem}
+  .hero-movies{display:none}
+  .section{padding:3rem 1.5rem}
+  .featured-section{padding:2rem 1.5rem}
+  .featured-grid{grid-template-columns:1fr}
+  .featured-main,.featured-sub{grid-column:auto}
+  .featured-sub:last-child{display:block}
+  .plans{grid-template-columns:1fr}
+  #pricing{padding:4rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .faq-section{padding:3rem 1.5rem}
+  #searchSection{padding:1.5rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="lighthouse-icon"></div>
+    <span style="color:var(--white);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:1px">سينما</span>&nbsp;<span style="color:var(--gold);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:1px">لايت هاوس</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#trending-sec" class="active">الرائج</a></li>
+    <li><a href="#toprated-sec">الأعلى تقييماً</a></li>
+    <li><a href="#upcoming-sec">قادمة</a></li>
+    <li><a href="#pricing">الباقات</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن فيلم..."/>
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <button class="wallet-nav-btn" onclick="openWallet()" id="walletNavBtn" style="display:none">
+      👛 <span id="walletNavBal">0</span> ر.س
+    </button>
+    <button class="btn-sub" onclick="scrollTo('#pricing')">اشتراك</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-backdrop"></div>
+  <div class="beam"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">✦ بث عالي الجودة · أفلام بلا حدود</span>
+    <h1 class="hero-h1">
+      عالمك السينمائي<br/>
+      <span class="line2">في مكان واحد</span>
+    </h1>
+    <p class="hero-sub">آلاف الأفلام العالمية بجودة 4K، بدون إعلانات، على كل أجهزتك. انضم إلى أكثر من 200,000 مشترك.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-primary">🍿 ابدأ مجاناً</a>
+      <a href="#trending-sec" class="btn-ghost">▶ تصفّح الأفلام</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="statMovies">---</span>
+        <span class="stat-lbl">فيلم متاح</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4K</span>
+        <span class="stat-lbl">جودة عرض</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">200K+</span>
+        <span class="stat-lbl">مشترك نشط</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-movies" id="heroFloatCards">
+    <div class="float-cards" id="floatCards">
+      <div class="float-card" id="fc1"></div>
+      <div class="float-card" id="fc2"></div>
+      <div class="float-card" id="fc3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-section" id="featured-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">مُختارات المحررين</h2>
+      <span class="section-badge">مميز</span>
+    </div>
+  </div>
+  <div class="featured-grid" id="featuredGrid">
+    <div class="loader-wrap"><div class="spinner"></div></div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section class="section" style="padding-top:1rem;padding-bottom:0">
+  <div class="genres-scroll" id="genresList"></div>
+</section>
+
+<!-- TRENDING -->
+<section class="section" id="trending-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title" id="trendingTitle">الأكثر مشاهدةً</h2>
+      <span class="section-badge">🔥 رائج</span>
+    </div>
+    <a class="see-all" href="#" id="trendingMore">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="trendingBanner" style="display:none" onclick="openModal(0)">
+    <img id="trendingBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">🔥 الأكثر مشاهدة هذا الأسبوع</span>
+      <div class="spb-title" id="trendingBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="trendingBannerRating"></span>
+        <span class="spb-year" id="trendingBannerYear"></span>
+      </div>
+      <button class="spb-play">▶ شاهد الآن</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="trendingRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP RATED -->
+<section class="section" id="toprated-sec" style="background:linear-gradient(to bottom,var(--void),#0c0c20,var(--void))">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">الأعلى تقييماً</h2>
+      <span class="section-badge">★ كلاسيك</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="topratedBanner" style="display:none" onclick="openModal(0)">
+    <img id="topratedBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">★ الأعلى تقييماً على الإطلاق</span>
+      <div class="spb-title" id="topratedBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="topratedBannerRating"></span>
+        <span class="spb-year" id="topratedBannerYear"></span>
+      </div>
+      <button class="spb-play">▶ شاهد الآن</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="topratedRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING -->
+<section class="section" id="upcoming-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">قادمة قريباً</h2>
+      <span class="section-badge">🎬 جديد</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="upcomingBanner" style="display:none" onclick="openModal(0)">
+    <img id="upcomingBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">🎬 قادم قريباً إلى سينما لايت هاوس</span>
+      <div class="spb-title" id="upcomingBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="upcomingBannerRating"></span>
+        <span class="spb-year" id="upcomingBannerYear"></span>
+      </div>
+      <button class="spb-play">🔔 أشعرني عند الإطلاق</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="upcomingRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<section id="searchSection">
+  <div class="search-header">
+    <h2 class="section-title">نتائج البحث عن: <span id="searchTerm" style="color:var(--gold)"></span></h2>
+    <button class="close-search" onclick="closeSearch()">✕ إغلاق</button>
+  </div>
+  <div class="movies-grid" id="searchGrid"></div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="pricing-eyebrow">✦ باقات الاشتراك</p>
+  <h2 class="pricing-title">اختر باقتك المثالية</h2>
+  <p class="pricing-sub">استمتع بأفضل الأفلام العالمية بجودة عالية وبسعر يناسبك</p>
+
+  <div class="pricing-toggle">
+    <span class="toggle-label active" id="lblMonth" onclick="setPricing('month')">شهري</span>
+    <div class="toggle-switch" id="pricingToggle" onclick="togglePricing()">
+      <div class="toggle-knob"></div>
+    </div>
+    <span class="toggle-label" id="lblYear" onclick="setPricing('year')">سنوي</span>
+    <span class="save-badge">وفّر 30%</span>
+  </div>
+
+  <div class="plans">
+    <!-- FREE -->
+    <div class="plan">
+      <div class="plan-name">مجاني</div>
+      <div class="plan-price">
+        <span class="plan-amount">0</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period">/ دائماً</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>تصفّح الأفلام والتفاصيل</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة حتى 720p</li>
+        <li class="included"><span class="feature-check yes">✓</span>جهاز واحد</li>
+        <li><span class="feature-check no">✕</span>بدون إعلانات</li>
+        <li><span class="feature-check no">✕</span>تحميل للمشاهدة أوفلاين</li>
+        <li><span class="feature-check no">✕</span>أفلام حصرية</li>
+      </ul>
+      <button class="plan-cta ghost" onclick="openSubscribeModal('مجاني','0')">ابدأ مجاناً</button>
+    </div>
+    <!-- PRO -->
+    <div class="plan featured-plan">
+      <div class="plan-badge">⭐ الأكثر شعبية</div>
+      <div class="plan-name">برو</div>
+      <div class="plan-price">
+        <span class="plan-amount" id="proPrice">39</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period" id="proPeriod">/ شهر</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>كل مزايا المجاني</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة Full HD 1080p</li>
+        <li class="included"><span class="feature-check yes">✓</span>جهازان في نفس الوقت</li>
+        <li class="included"><span class="feature-check yes">✓</span>بدون إعلانات</li>
+        <li class="included"><span class="feature-check yes">✓</span>تحميل 10 أفلام شهرياً</li>
+        <li><span class="feature-check no">✕</span>أفلام حصرية</li>
+      </ul>
+      <button class="plan-cta primary" onclick="openSubscribeModal('برو', document.getElementById('proPrice').textContent)">اشترك الآن</button>
+    </div>
+    <!-- ULTRA -->
+    <div class="plan">
+      <div class="plan-name">ألترا</div>
+      <div class="plan-price">
+        <span class="plan-amount" id="ultraPrice">79</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period" id="ultraPeriod">/ شهر</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>كل مزايا برو</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة 4K HDR</li>
+        <li class="included"><span class="feature-check yes">✓</span>4 أجهزة في نفس الوقت</li>
+        <li class="included"><span class="feature-check yes">✓</span>تحميل غير محدود</li>
+        <li class="included"><span class="feature-check yes">✓</span>أفلام حصرية مبكرة</li>
+        <li class="included"><span class="feature-check yes">✓</span>دعم أولوي 24/7</li>
+      </ul>
+      <button class="plan-cta ghost" onclick="openSubscribeModal('ألترا', document.getElementById('ultraPrice').textContent)">اشترك الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:2rem 0">
+  <div class="faq-section">
+    <div class="section-hd" style="justify-content:center;margin-bottom:2.5rem">
+      <h2 class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">
+        <div class="lighthouse-icon"></div>
+        <span style="color:var(--white);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800">سينما</span>&nbsp;<span style="color:var(--gold);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800">لايت هاوس</span>
+      </a>
+      <p>منصتك السينمائية الأولى في المنطقة. آلاف الأفلام بجودة عالية، متاحة في أي وقت وأي مكان.</p>
+    </div>
+    <div class="footer-col">
+      <h4>المنصة</h4>
+      <ul>
+        <li><a href="#">الأفلام</a></li>
+        <li><a href="#">الأعلى تقييماً</a></li>
+        <li><a href="#">القادمة</a></li>
+        <li><a href="#pricing">الباقات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">وظائف</a></li>
+        <li><a href="#">المدونة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>قانوني</h4>
+      <ul>
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="#">شروط الاستخدام</a></li>
+        <li><a href="#">سياسة الكوكيز</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 سينما لايت هاوس — جميع الحقوق محفوظة · المحتوى والتصميم ملك حصري للموقع · يُحظر النسخ أو إعادة النشر</span>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" title="تويتر">𝕏</a>
+      <a class="social-btn" href="#" title="انستقرام">📸</a>
+      <a class="social-btn" href="#" title="يوتيوب">▶</a>
+    </div>
+    <span>البيانات من TMDB</span>
+  </div>
+</footer>
+
+<!-- COPYRIGHT BAR -->
+<div class="copyright-bar">
+  <strong>© 2026 سينما لايت هاوس</strong> — جميع الحقوق محفوظة<br/>
+  يُحظر نسخ أو إعادة نشر أي محتوى من هذا الموقع دون إذن كتابي مسبق · التصميم والبرمجة ملك حصري لـ <strong>سينما لايت هاوس</strong>
+</div>
+
+<!-- WALLET MODAL -->
+<div class="wallet-overlay" id="walletOverlay" onclick="if(event.target===this)closeWallet()">
+  <div class="wallet-box" id="walletBox">
+
+    <!-- Withdraw sheet (absolute overlay inside box) -->
+    <div class="withdraw-sheet" id="withdrawSheet">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="font-family:'Cinzel',serif;font-size:1rem;font-weight:700">سحب الرصيد</h3>
+        <button onclick="closeWithdraw()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:.85rem">الرصيد المتاح: <span id="withdrawAvail" style="color:var(--gold);font-weight:700"></span> ر.س</p>
+      <div class="sub-field">
+        <label>رقم الآيبان (للإيداع)</label>
+        <input type="text" id="withdrawIban" placeholder="SA00 XXXX XXXX XXXX XXXX XXXX" dir="ltr"/>
+      </div>
+      <div class="sub-field">
+        <label>المبلغ المراد سحبه (ر.س)</label>
+        <input type="number" id="withdrawAmt" placeholder="0.00"/>
+      </div>
+      <button class="sub-next-btn" onclick="doWithdraw()">💸 طلب السحب</button>
+      <p style="font-size:.75rem;color:var(--muted);text-align:center">يتم تحويل المبلغ خلال 1-3 أيام عمل</p>
+    </div>
+
+    <div class="wallet-header">
+      <div class="wallet-title">👛 محفظتي</div>
+      <button class="wallet-close" onclick="closeWallet()">✕</button>
+    </div>
+
+    <!-- Balance card -->
+    <div class="wallet-balance-card">
+      <div class="wbal-label">الرصيد المتاح</div>
+      <div><span class="wbal-amount" id="walletBal">0.00</span> <span class="wbal-currency">ر.س</span></div>
+      <div class="wbal-status">● نشط</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="wallet-actions">
+      <button class="wact-btn" onclick="openWithdraw()">
+        <span class="wact-icon">💸</span>
+        <span class="wact-label">سحب الرصيد</span>
+        <span class="wact-sub">تحويل لحسابك البنكي</span>
+      </button>
+      <button class="wact-btn" onclick="showToast('جاري إضافة رصيد يدوي قريباً','🔔')">
+        <span class="wact-icon">➕</span>
+        <span class="wact-label">إضافة رصيد</span>
+        <span class="wact-sub">تحويل بنكي</span>
+      </button>
+    </div>
+
+    <!-- Active subscription -->
+    <div id="walletSubSection" style="display:none">
+      <div class="wallet-section-title">الاشتراك الحالي</div>
+      <div class="wsub-card">
+        <div class="wsub-row">
+          <div>
+            <div class="wsub-plan" id="walletPlanName">—</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem" id="walletPlanPrice"></div>
+          </div>
+          <span class="wsub-badge">نشط ✓</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem">
+          تجديد تلقائي في: <span id="walletRenewal" style="color:var(--white)"></span>
+        </div>
+        <button class="wsub-cancel-btn" onclick="cancelSubscription()">إلغاء الاشتراك واسترداد الرصيد</button>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="wallet-section-title" style="margin-top:.5rem">سجل المعاملات</div>
+    <div class="wtx-list" id="walletTxList">
+      <div style="text-align:center;color:var(--muted);padding:2rem;font-size:.9rem">لا توجد معاملات بعد</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="modal-overlay" id="subscribeOverlay" onclick="if(event.target===this)closeSubscribeModal()">
+  <div class="modal-box" id="subscribeBox" style="max-width:520px">
+    <div class="modal-inner-wrap">
+      <button class="modal-close-btn" onclick="closeSubscribeModal()">✕</button>
+      <div style="padding:2.5rem 2rem 2rem">
+
+        <!-- Header -->
+        <div style="text-align:center;margin-bottom:2rem">
+          <div style="font-size:2rem;margin-bottom:.5rem">🍿</div>
+          <h2 style="font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;margin-bottom:.3rem">إنشاء حساب</h2>
+          <p style="color:var(--muted);font-size:.9rem">باقة <span id="subPlanName" style="color:var(--gold);font-weight:700"></span> — <span id="subPlanPrice"></span> ر.س / شهر</p>
+        </div>
+
+        <!-- Steps indicator -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:2rem">
+          <div class="sub-step active" id="step1dot">1</div>
+          <div style="flex:1;max-width:60px;height:1px;background:var(--border)" id="line12"></div>
+          <div class="sub-step" id="step2dot">2</div>
+          <div style="flex:1;max-width:60px;height:1px;background:var(--border)" id="line23"></div>
+          <div class="sub-step" id="step3dot">3</div>
+        </div>
+
+        <!-- STEP 1: Account info -->
+        <div id="subStep1">
+          <div class="sub-field">
+            <label>الاسم الكامل</label>
+            <input type="text" id="subName" placeholder="محمد العتيبي" autocomplete="name"/>
+          </div>
+          <div class="sub-field">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="subEmail" placeholder="example@email.com" dir="ltr" autocomplete="email"/>
+          </div>
+          <div class="sub-field">
+            <label>رقم الجوال</label>
+            <input type="tel" id="subPhone" placeholder="05XXXXXXXX" dir="ltr" autocomplete="tel"/>
+          </div>
+          <div class="sub-field">
+            <label>كلمة المرور</label>
+            <div style="position:relative">
+              <input type="password" id="subPass" placeholder="8 أحرف على الأقل" autocomplete="new-password"/>
+              <button onclick="togglePass('subPass','eyePass')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem" id="eyePass">👁</button>
+            </div>
+          </div>
+          <button class="sub-next-btn" onclick="subGoStep2()">التالي ←</button>
+        </div>
+
+        <!-- STEP 2: Payment method -->
+        <div id="subStep2" style="display:none">
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.2rem;text-align:center">اختر طريقة الدفع</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem">
+            <div class="pay-opt" id="payOptBank" onclick="selectPay('bank')" style="border-color:var(--gold);background:rgba(200,169,110,.08)">
+              <span style="font-size:1.5rem">🏦</span>
+              <span style="font-weight:700;font-size:.9rem">تحويل بنكي</span>
+              <span style="font-size:.72rem;color:var(--muted)">مباشر للمحفظة</span>
+            </div>
+            <div class="pay-opt" id="payOptStc" onclick="selectPay('stc')">
+              <span style="font-size:1.5rem">📱</span>
+              <span style="font-weight:700;font-size:.9rem">STC Pay</span>
+              <span style="font-size:.72rem;color:var(--muted)">قريباً</span>
+            </div>
+            <div class="pay-opt" id="payOptApple" onclick="selectPay('apple')">
+              <span style="font-size:1.5rem"> </span>
+              <span style="font-weight:700;font-size:.9rem">Apple Pay</span>
+              <span style="font-size:.72rem;color:var(--muted)">قريباً</span>
+            </div>
+            <div class="pay-opt" id="payOptMada" onclick="selectPay('mada')">
+              <span style="font-size:1.5rem">💳</span>
+              <span style="font-weight:700;font-size:.9rem">مدى / بطاقة</span>
+              <span style="font-size:.72rem;color:var(--muted)">قريباً</span>
+            </div>
+          </div>
+
+          <!-- Bank transfer details -->
+          <div id="bankDetails" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem">
+            <p style="font-size:.8rem;color:var(--gold);font-weight:700;margin-bottom:.8rem;text-align:center">📋 بيانات التحويل</p>
+            <div class="bank-row"><span>اسم المستفيد</span><span style="color:var(--white);font-weight:700">سينما لايت هاوس</span></div>
+            <div class="bank-row"><span>البنك</span><span style="color:var(--white)">بنك الراجحي</span></div>
+            <div class="bank-row">
+              <span>رقم الآيبان</span>
+              <span style="color:var(--gold);font-family:monospace;direction:ltr;font-size:.82rem" id="ibanDisplay">SA00 0000 0000 0000 0000 0000</span>
+            </div>
+            <div class="bank-row"><span>المبلغ</span><span style="color:var(--green);font-weight:700" id="bankAmount"></span></div>
+            <button onclick="copyIban()" style="width:100%;margin-top:.8rem;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.3);color:var(--gold);border-radius:8px;padding:.5rem;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:700">📋 نسخ الآيبان</button>
+          </div>
+
+          <div style="display:flex;gap:.8rem">
+            <button class="sub-back-btn" onclick="subGoStep1()">← رجوع</button>
+            <button class="sub-next-btn" onclick="subGoStep3()" style="flex:1">التالي ←</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirm -->
+        <div id="subStep3" style="display:none;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+          <h3 style="font-family:'Cinzel',serif;font-size:1.3rem;margin-bottom:.8rem">تم إرسال طلبك!</h3>
+          <p style="color:var(--muted);line-height:1.8;font-size:.92rem;margin-bottom:1.5rem">
+            سيتم تفعيل حسابك خلال <strong style="color:var(--gold)">24 ساعة</strong> بعد استلام الحوالة.<br/>
+            سنرسل لك تأكيداً على البريد الإلكتروني.
+          </p>
+          <div style="background:var(--surface);border-radius:10px;padding:1rem;margin-bottom:1.5rem;text-align:right">
+            <div class="bank-row"><span>الاسم</span><span id="confirmName" style="color:var(--white)"></span></div>
+            <div class="bank-row"><span>الإيميل</span><span id="confirmEmail" style="color:var(--white);direction:ltr"></span></div>
+            <div class="bank-row"><span>الباقة</span><span id="confirmPlan" style="color:var(--gold);font-weight:700"></span></div>
+          </div>
+          <button class="sub-next-btn" onclick="closeSubscribeModal()">إغلاق</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOVIE MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleModalClick(event)">
+  <div class="modal-box" id="movieModal">
+    <div class="modal-inner-wrap">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <img class="modal-banner" id="modalBanner" src="" alt=""/>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle">...</h2>
+        <div class="modal-badges" id="modalBadges"></div>
+        <p class="modal-overview" id="modalOverview"></p>
+        <div id="modalTrailerWrap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script>
+const API_KEY = '4f5f43495afcc67e9553f6a4f505d5b8';
+const BASE = 'https://api.themoviedb.org/3';
+const IMG = 'https://image.tmdb.org/t/p/';
+
+// Genres
+const GENRES = {
+  28:'أكشن',12:'مغامرة',16:'رسوم متحركة',35:'كوميدي',
+  80:'جريمة',18:'دراما',14:'فانتازيا',27:'رعب',
+  9648:'غموض',10749:'رومانسي',878:'خيال علمي',53:'إثارة',
+  37:'وسترن',10752:'حرب'
+};
+
+// Build genre pills
+const genresList = document.getElementById('genresList');
+Object.entries(GENRES).forEach(([id,name])=>{
+  const b = document.createElement('button');
+  b.className='genre-pill'; b.textContent=name;
+  b.onclick=()=>filterByGenre(id,name,b);
+  genresList.appendChild(b);
+});
+
+// ── STATIC FALLBACK MOVIES (تُعرض لو API ما شتغل) ──
+const STATIC = {
+  trending: [
+    {id:550,title:'Fight Club',release_date:'1999-10-15',vote_average:8.4,genre_ids:[18, 53],poster_path:'/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',backdrop_path:'/hZkgoQYus5vegHoetLkCJzb17zJ.jpg',overview:'رجل مصاب بالأرق يؤسس نادياً سرياً للقتال مع صابون غامض.'},
+    {id:27205,title:'Inception',release_date:'2010-07-16',vote_average:8.4,genre_ids:[28, 878, 12],poster_path:'/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',backdrop_path:'/s3TBrRGB1iav7gFOCNx3H31MoES.jpg',overview:'لص يسرق الأسرار من أعماق العقل الواعي أثناء حالة الحلم.'},
+    {id:238,title:'The Godfather',release_date:'1972-03-14',vote_average:8.7,genre_ids:[18, 80],poster_path:'/3bhkrj58Vtu7enYsLe1rgjezHIF.jpg',backdrop_path:'/tmU7GeKVybMWFButWEGl2M4GeiP.jpg',overview:'عائلة المافيا الإيطالية تكافح للحفاظ على سلطتها.'},
+    {id:155,title:'The Dark Knight',release_date:'2008-07-18',vote_average:9.0,genre_ids:[28, 80, 18],poster_path:'/qJ2tW6WMUDux911r6m7haRef0WH.jpg',backdrop_path:'/hqkIcbrOHL86UncnHIsHVcVmzue.jpg',overview:'باتمان يواجه الجوكر في معركة يخاطر فيها بكل شيء.'},
+    {id:122,title:'The Lord of the Rings',release_date:'2003-12-17',vote_average:9.0,genre_ids:[12, 14, 28],poster_path:'/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',backdrop_path:'/lXhgCODAbBXL5buk9yEmTpOoOgR.jpg',overview:'الجزء الأخير من رحلة فرودو لتدمير الخاتم.'},
+    {id:424,title:'Schindler\'s List',release_date:'1993-12-15',vote_average:9.0,genre_ids:[18, 10752],poster_path:'/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg',backdrop_path:'/loRmRzQXZeqG78TqZEgjHOhiGpY.jpg',overview:'قصة رجل أنقذ أكثر من ألف يهودي خلال الهولوكوست.'},
+    {id:680,title:'Pulp Fiction',release_date:'1994-09-10',vote_average:8.5,genre_ids:[53, 80],poster_path:'/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',backdrop_path:'/4cDFJr4HnXN5AdPw4AKrmLlByKs.jpg',overview:'قصص متشابكة لمجرمين ورجال عصابات في لوس أنجلوس.'},
+    {id:13,title:'Forrest Gump',release_date:'1994-07-06',vote_average:8.5,genre_ids:[18, 35],poster_path:'/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg',backdrop_path:'/ghgfzbEV7kbpbi1O8eIILKVXEA8.jpg',overview:'قصة رجل بسيط عاش لحظات تاريخية كبرى.'},
+    {id:11,title:'Star Wars',release_date:'1977-05-25',vote_average:8.2,genre_ids:[12, 28, 878],poster_path:'/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg',backdrop_path:'/4iJfYYoQzZcONB9hNzg0J0wWyPH.jpg',overview:'شاب مزارع يتحول إلى بطل في مواجهة الإمبراطورية الشريرة.'},
+    {id:278,title:'The Shawshank Redemption',release_date:'1994-09-23',vote_average:9.3,genre_ids:[18],poster_path:'/lyQBXzOQSuE59IsHyhrp0qIiPAz.jpg',backdrop_path:'/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg',overview:'رجل يُدان بجريمة لم يرتكبها يجد الأمل داخل السجن.'},
+    {id:129,title:'Spirited Away',release_date:'2001-07-20',vote_average:8.5,genre_ids:[16, 12, 14],poster_path:'/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg',backdrop_path:'/Ab8mkHmkYADjU7wQiOkia9BzGvS.jpg',overview:'فتاة صغيرة تدخل عالماً روحانياً غريباً لإنقاذ والديها.'},
+    {id:372058,title:'Your Name',release_date:'2016-08-26',vote_average:8.4,genre_ids:[16, 10749, 18],poster_path:'/q719jXXEzOoYaps6babgKnONONX.jpg',backdrop_path:'/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg',overview:'مراهقان في مدينتين مختلفتين يتبادلان الأجساد بشكل غامض.'},
+  ],
+  toprated: [
+    {id:278,title:'The Shawshank Redemption',release_date:'1994-09-23',vote_average:9.3,genre_ids:[18],poster_path:'/lyQBXzOQSuE59IsHyhrp0qIiPAz.jpg',backdrop_path:'/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg',overview:'رجل يُدان بجريمة لم يرتكبها يجد الأمل داخل السجن.'},
+    {id:238,title:'The Godfather',release_date:'1972-03-14',vote_average:8.7,genre_ids:[18, 80],poster_path:'/3bhkrj58Vtu7enYsLe1rgjezHIF.jpg',backdrop_path:'/tmU7GeKVybMWFButWEGl2M4GeiP.jpg',overview:'عائلة المافيا الإيطالية تكافح للحفاظ على سلطتها.'},
+    {id:155,title:'The Dark Knight',release_date:'2008-07-18',vote_average:9.0,genre_ids:[28, 80, 18],poster_path:'/qJ2tW6WMUDux911r6m7haRef0WH.jpg',backdrop_path:'/hqkIcbrOHL86UncnHIsHVcVmzue.jpg',overview:'باتمان يواجه الجوكر في معركة يخاطر فيها بكل شيء.'},
+    {id:122,title:'The Lord of the Rings: Return',release_date:'2003-12-17',vote_average:9.0,genre_ids:[12, 14, 28],poster_path:'/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',backdrop_path:'/lXhgCODAbBXL5buk9yEmTpOoOgR.jpg',overview:'خاتمة الملحمة الكبرى في أرض الوسط.'},
+    {id:19404,title:'Dilwale Dulhania Le Jayenge',release_date:'1995-10-20',vote_average:8.7,genre_ids:[10749, 18],poster_path:'/2CAL2433ZeIihfX1Hb2139CX0pW.jpg',backdrop_path:'/uC6TTUhEpnmni6AoFi0ox2MBQwJ.jpg',overview:'قصة حب رومانسية خالدة.'},
+    {id:424,title:'Schindler\'s List',release_date:'1993-12-15',vote_average:9.0,genre_ids:[18, 10752],poster_path:'/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg',backdrop_path:'/loRmRzQXZeqG78TqZEgjHOhiGpY.jpg',overview:'قصة إنسانية من أعمق قصص الهولوكوست.'},
+    {id:129,title:'Spirited Away',release_date:'2001-07-20',vote_average:8.5,genre_ids:[16, 12, 14],poster_path:'/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg',backdrop_path:'/Ab8mkHmkYADjU7wQiOkia9BzGvS.jpg',overview:'فتاة صغيرة تدخل عالماً روحانياً غريباً.'},
+    {id:680,title:'Pulp Fiction',release_date:'1994-09-10',vote_average:8.5,genre_ids:[53, 80],poster_path:'/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',backdrop_path:'/4cDFJr4HnXN5AdPw4AKrmLlByKs.jpg',overview:'قصص متشابكة لمجرمين في لوس أنجلوس.'},
+    {id:372058,title:'Your Name',release_date:'2016-08-26',vote_average:8.4,genre_ids:[16, 10749, 18],poster_path:'/q719jXXEzOoYaps6babgKnONONX.jpg',backdrop_path:'/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg',overview:'قصة حب غامضة بين مراهقين.'},
+    {id:496243,title:'Parasite',release_date:'2019-05-30',vote_average:8.5,genre_ids:[18, 53, 35],poster_path:'/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg',backdrop_path:'/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg',overview:'عائلة فقيرة تتسلل إلى حياة عائلة ثرية.'},
+    {id:603,title:'The Matrix',release_date:'1999-03-30',vote_average:8.2,genre_ids:[28, 878, 12],poster_path:'/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',backdrop_path:'/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg',overview:'هاكر يكتشف أن الواقع مجرد محاكاة.'},
+    {id:27205,title:'Inception',release_date:'2010-07-16',vote_average:8.4,genre_ids:[28, 878, 12],poster_path:'/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',backdrop_path:'/s3TBrRGB1iav7gFOCNx3H31MoES.jpg',overview:'سرقة أسرار من عقل بشري أثناء الحلم.'},
+  ],
+  upcoming: [
+    {id:823464,title:'Godzilla x Kong',release_date:'2024-03-29',vote_average:7.3,genre_ids:[28, 878, 12],poster_path:'/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg',backdrop_path:'/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg',overview:'غودزيلا وكونج يتحدان لمواجهة تهديد جديد.'},
+    {id:653346,title:'Kingdom of the Planet of the Apes',release_date:'2024-05-10',vote_average:6.9,genre_ids:[28, 12, 878],poster_path:'/gKkl37BQuKTanygYQG1pyYgLVgf.jpg',backdrop_path:'/fqv8v6AycXKXdbrZeoAtvbd7rbJ.jpg',overview:'قصة جديدة في كوكب القردة بعد قرون من عهد قيصر.'},
+    {id:1011985,title:'Kung Fu Panda 4',release_date:'2024-03-08',vote_average:6.9,genre_ids:[16, 28, 35],poster_path:'/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg',backdrop_path:'/1XDDXPXGiI8id7MrUxK36ke7gkX.jpg',overview:'البو يواجه تحدياً جديداً يهدد وادي السلام.'},
+    {id:748783,title:'The Garfield Movie',release_date:'2024-05-24',vote_average:6.6,genre_ids:[16, 35],poster_path:'/p6AbOJvMQhBmffd0PIv0u8ghWeY.jpg',backdrop_path:'/hbDM3KWbWJNhI5SB2LR3n5l7YGD.jpg',overview:'غارفيلد في مغامرة خارج المنزل.'},
+    {id:519182,title:'Despicable Me 4',release_date:'2024-07-03',vote_average:7.2,genre_ids:[16, 28, 35],poster_path:'/wWba3TaojhK7NdycyZDl5yuMLER.jpg',backdrop_path:'/9l1eZiJHmgHvkQlDpJn9nExoOod.jpg',overview:'غرو يواجه تحدياً جديداً مع عائلته.'},
+    {id:573435,title:'Bad Boys: Ride or Die',release_date:'2024-06-07',vote_average:7.1,genre_ids:[28, 80, 35],poster_path:'/oGythE98MYleE6mZlGs5oBGuLjk.jpg',backdrop_path:'/k42Owen6I5JKaqWRgROxNVBpFEE.jpg',overview:'ويل سميث ومارتن لورنس في مطاردة جديدة.'},
+    {id:762441,title:'A Quiet Place: Day One',release_date:'2024-06-28',vote_average:7.0,genre_ids:[27, 878, 53],poster_path:'/yrpPYKijwdMHyTGIOd1iK1h0Wnh.jpg',backdrop_path:'/b3mdmjYrObUPeT4PkSKHSAMCMli.jpg',overview:'اليوم الأول لغزو المخلوقات الصيادة بالصوت.'},
+    {id:786892,title:'Furiosa',release_date:'2024-05-24',vote_average:7.6,genre_ids:[28, 12, 878],poster_path:'/iADOJ8Zymht2JPMoy3R7xceZprc.jpg',backdrop_path:'/xDMIl84Qy5Ng347n9QdXd57GmQT.jpg',overview:'أصل قصة فيوريوسا قبل أحداث ماد ماكس.'},
+    {id:1029575,title:'The Union',release_date:'2024-08-16',vote_average:6.2,genre_ids:[28, 53, 35],poster_path:'/bUPmtQzqgGEEiQMQ8U3DqkqPAoE.jpg',backdrop_path:'/k01DnUUFAHMdwfUJTRaInjCLctR.jpg',overview:'عامل بناء يُجند من قِبل عميلة سابقة.'},
+    {id:1065017,title:'It Ends with Us',release_date:'2024-08-09',vote_average:6.9,genre_ids:[18, 10749],poster_path:'/mRmRE4RknbL7qKALWQDz64jWh9a.jpg',backdrop_path:'/xg27NrXi7VXCGUr7MG75UqLl6Vg.jpg',overview:'قصة حب تكشف الحقيقة عن دورة العنف.'},
+    {id:1281559,title:'Harold and the Purple Crayon',release_date:'2024-08-02',vote_average:6.4,genre_ids:[16, 35],poster_path:'/a9DmDKdTboHPdCkWjXMZNFgWL8i.jpg',backdrop_path:'/6KpCpNfDGFjPcJBLGmRxlWEEHnc.jpg',overview:'هارولد يجلب عالم خياله إلى الحياة الحقيقية.'},
+    {id:533535,title:'Deadpool & Wolverine',release_date:'2024-07-26',vote_average:7.8,genre_ids:[28, 35, 12],poster_path:'/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg',backdrop_path:'/yDHYTfA3R0jFYba16jBB1ef8oIt.jpg',overview:'ديدبول ووولفرين معاً لأول مرة.'},
+  ]
+};
+
+async function api(path){
+  try{
+    const r = await fetch(`${BASE}${path}${path.includes('?')?'&':'?'}api_key=${API_KEY}&language=ar-SA`);
+    if(!r.ok) throw new Error('API error');
+    return r.json();
+  } catch(e){
+    // Return static data as fallback
+    if(path.includes('trending')) return {results: STATIC.trending};
+    if(path.includes('top_rated')) return {results: STATIC.toprated};
+    if(path.includes('upcoming')) return {results: STATIC.upcoming};
+    if(path.includes('now_playing')||path.includes('popular')) return {results: STATIC.trending};
+    return {results:[]};
+  }
+}
+
+// ── CARDS ──
+function fakeViews(id){
+  const base = ((id * 7919 + 12345) % 9000) + 1000;
+  if(base > 8000) return (base/1000).toFixed(1)+'M';
+  return (base).toLocaleString('ar-SA')+'K';
+}
+function genreLabel(m){
+  if(!m.genre_ids||!m.genre_ids.length) return '';
+  return GENRES[m.genre_ids[0]] || '';
+}
+function mkCard(m){
+  const imgSrc = m.poster_path ? `https://image.tmdb.org/t/p/w342${m.poster_path}` : '';
+  const poster = imgSrc
+    ? `<img class="mcard-poster" src="${imgSrc}" alt="${m.title||m.name}" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#13132b,#161628)';this.style.minHeight='255px';this.style.display='block';"/>`
+    : `<div class="mcard-poster-ph">🎬</div>`;
+  const year = (m.release_date||m.first_air_date||'').slice(0,4)||'—';
+  const rat = m.vote_average ? m.vote_average.toFixed(1) : '—';
+  const title = m.title||m.name||'';
+  const genre = genreLabel(m);
+  const views = fakeViews(m.id||Math.random()*9999|0);
+  return `
+    <div class="mcard" onclick="openModal(${m.id})">
+      ${poster}
+      <div class="mcard-watermark">🏮 لايت هاوس</div>
+      ${genre?`<div class="mcard-genre-tag">${genre}</div>`:''}
+      <div class="mcard-overlay">
+        <div class="mcard-play">▶</div>
+        <div style="font-size:.8rem;font-weight:700;color:#fff;text-align:center;line-height:1.3;margin-bottom:.3rem">${title}</div>
+        <div style="font-size:.72rem;color:var(--gold);text-align:center">★ ${rat} · ${year}</div>
+      </div>
+      <div class="mcard-info">
+        <div class="mcard-title" title="${title}">${title}</div>
+        <div class="mcard-meta">
+          <span class="mcard-year">${year}</span>
+          <span class="mcard-rating">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ${rat}
+          </span>
+        </div>
+        <div class="mcard-extra">
+          ${genre?`<span class="mcard-genre-lbl">${genre}</span>`:'<span></span>'}
+          <span class="mcard-views-lbl">👁 ${views}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function loadRow(rowId, path){
+  const el = document.getElementById(rowId);
+  try{
+    const d = await api(path);
+    el.innerHTML = d.results.slice(0,16).map(mkCard).join('');
+    // Populate section banner
+    const bannerMap = {
+      trendingRow:'trending',
+      topratedRow:'toprated',
+      upcomingRow:'upcoming'
+    };
+    const key = bannerMap[rowId];
+    if(key){
+      const featured = d.results.find(m=>m.backdrop_path) || d.results[0];
+      if(featured){
+        const banner = document.getElementById(`${key}Banner`);
+        const img = document.getElementById(`${key}BannerImg`);
+        const titleEl = document.getElementById(`${key}BannerTitle`);
+        const ratingEl = document.getElementById(`${key}BannerRating`);
+        const yearEl = document.getElementById(`${key}BannerYear`);
+        if(banner && img){
+          img.src = `https://image.tmdb.org/t/p/w1280${featured.backdrop_path||featured.poster_path}`;
+          img.alt = featured.title||featured.name||'';
+          if(titleEl) titleEl.textContent = featured.title||featured.name||'';
+          if(ratingEl) ratingEl.textContent = featured.vote_average ? `★ ${featured.vote_average.toFixed(1)} / 10` : '';
+          if(yearEl) yearEl.textContent = (featured.release_date||'').slice(0,4)||'';
+          banner.onclick = ()=>openModal(featured.id);
+          banner.style.display='block';
+        }
+      }
+    }
+  } catch{
+    el.innerHTML='<p style="color:var(--muted);padding:1rem">تعذّر التحميل</p>';
+  }
+}
+
+// ── FEATURED ──
+async function loadFeatured(){
+  const el = document.getElementById('featuredGrid');
+  try{
+    const d = await api('/movie/now_playing?page=1');
+    const movies = d.results.filter(m=>m.backdrop_path).slice(0,3);
+    const [main,...subs] = movies;
+    const mainYear = (main.release_date||'').slice(0,4);
+    const mainRat = main.vote_average ? main.vote_average.toFixed(1) : '';
+    let html = `
+      <div class="featured-main" onclick="openModal(${main.id})">
+        <img src="https://image.tmdb.org/t/p/w780${main.backdrop_path}" alt="${main.title}"/>
+        <div class="featured-main-overlay">
+          <h3 class="featured-main-title">${main.title}</h3>
+          <div class="featured-meta">
+            ${mainRat?`<span class="featured-rating">★ ${mainRat}</span>`:''}
+            ${mainYear?`<span class="featured-year">${mainYear}</span>`:''}
+          </div>
+          <button class="btn-primary" style="width:fit-content;font-size:.85rem;padding:.6rem 1.4rem">▶ التفاصيل</button>
+        </div>
+      </div>`;
+    subs.forEach(m=>{
+      const yr=(m.release_date||'').slice(0,4);
+      html+=`
+        <div class="featured-sub" onclick="openModal(${m.id})">
+          <img src="https://image.tmdb.org/t/p/w500${m.backdrop_path||m.poster_path}" alt="${m.title}"/>
+          <div class="featured-sub-overlay">
+            <div class="featured-sub-title">${m.title}</div>
+            <span style="color:var(--muted);font-size:.8rem">${yr} • ★${m.vote_average?m.vote_average.toFixed(1):''}</span>
+          </div>
+        </div>`;
+    });
+    el.innerHTML=html;
+  } catch{
+    el.innerHTML='<p style="color:var(--muted);padding:1rem">تعذّر تحميل المحتوى</p>';
+  }
+}
+
+// ── HERO FLOAT CARDS ──
+async function loadFloatCards(){
+  try{
+    const d = await api('/movie/popular?page=1');
+    const movies = d.results.filter(m=>m.poster_path).slice(0,3);
+    movies.forEach((m,i)=>{
+      const fc = document.getElementById(`fc${i+1}`);
+      if(fc){
+        fc.innerHTML=`<img src="https://image.tmdb.org/t/p/w342${m.poster_path}" alt="${m.title}" style="width:100%;height:100%;object-fit:cover;display:block"/>`;
+      }
+    });
+    document.getElementById('statMovies').textContent = '50K+';
+  } catch{}
+}
+
+// ── LOAD ALL ──
+loadFeatured();
+loadFloatCards();
+loadRow('trendingRow', '/trending/movie/week?page=1');
+loadRow('topratedRow', '/movie/top_rated?page=1');
+loadRow('upcomingRow', '/movie/upcoming?page=1');
+
+// ── FILTER BY GENRE ──
+async function filterByGenre(id,name,btn){
+  document.querySelectorAll('.genre-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('trendingTitle').textContent = `أفلام ${name}`;
+  document.getElementById('trendingRow').innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  document.getElementById('trending-sec').scrollIntoView({behavior:'smooth'});
+  loadRow('trendingRow',`/discover/movie?with_genres=${id}&sort_by=popularity.desc&page=1`);
+}
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+async function doSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  if(!q) return;
+  document.getElementById('searchTerm').textContent = `"${q}"`;
+  const sec = document.getElementById('searchSection');
+  sec.style.display='block';
+  const grid = document.getElementById('searchGrid');
+  grid.innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  sec.scrollIntoView({behavior:'smooth'});
+  try{
+    const d = await api(`/search/movie?query=${encodeURIComponent(q)}&page=1`);
+    grid.innerHTML = d.results.length ? d.results.slice(0,20).map(mkCard).join('') : '<p style="color:var(--muted);padding:2rem;grid-column:1/-1">لا توجد نتائج لهذا البحث.</p>';
+  } catch{
+    grid.innerHTML='<p style="color:var(--muted);padding:2rem;grid-column:1/-1">حدث خطأ في البحث.</p>';
+  }
+}
+function closeSearch(){
+  document.getElementById('searchSection').style.display='none';
+  document.getElementById('searchInput').value='';
+}
+
+// ── MODAL ──
+async function openModal(id){
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('modalTitle').textContent='...';
+  document.getElementById('modalOverview').textContent='';
+  document.getElementById('modalBadges').innerHTML='';
+  document.getElementById('modalBanner').src='';
+  // Clear trailer
+  const trailerWrap = document.getElementById('modalTrailerWrap');
+  if(trailerWrap) trailerWrap.innerHTML='';
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  try{
+    // Try live API first
+    let m;
+    try{
+      const r = await fetch(`${BASE}/movie/${id}?api_key=${API_KEY}&language=ar-SA`);
+      m = await r.json();
+    } catch {
+      // Fallback to static
+      m = [...STATIC.trending,...STATIC.toprated,...STATIC.upcoming].find(x=>x.id===id)||{title:'فيلم',overview:'',poster_path:'',backdrop_path:''};
+    }
+    document.getElementById('modalTitle').textContent = m.title||m.name||'';
+    if(m.backdrop_path) document.getElementById('modalBanner').src=`${IMG}w780${m.backdrop_path}`;
+    else if(m.poster_path) document.getElementById('modalBanner').src=`${IMG}w780${m.poster_path}`;
+    const badges=[];
+    if(m.vote_average) badges.push(`<span class="mbadge mbadge-gold">★ ${m.vote_average.toFixed(1)} / 10</span>`);
+    if(m.release_date) badges.push(`<span class="mbadge mbadge-dark">📅 ${m.release_date.slice(0,4)}</span>`);
+    if(m.runtime) badges.push(`<span class="mbadge mbadge-dark">⏱ ${m.runtime} دقيقة</span>`);
+    m.genres?.forEach(g=>badges.push(`<span class="mbadge mbadge-blue">${g.name}</span>`));
+    document.getElementById('modalBadges').innerHTML=badges.join('');
+    document.getElementById('modalOverview').textContent = m.overview || 'لا يوجد وصف متاح باللغة العربية.';
+    // Load trailer
+    try{
+      const vr = await fetch(`${BASE}/movie/${id}/videos?api_key=${API_KEY}&language=en-US`);
+      const vd = await vr.json();
+      const trailer = vd.results?.find(v=>v.type==='Trailer'&&v.site==='YouTube') || vd.results?.[0];
+      if(trailer && trailerWrap){
+        trailerWrap.innerHTML=`
+          <div style="margin-top:1.2rem">
+            <div style="font-size:.78rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:.6rem">▶ المقطع الدعائي</div>
+            <div style="position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;border:1px solid var(--border)">
+              <iframe src="https://www.youtube.com/embed/${trailer.key}?rel=0" 
+                style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" 
+                allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>`;
+      }
+    } catch{}
+  } catch{
+    document.getElementById('modalOverview').textContent='تعذّر تحميل التفاصيل.';
+  }
+}
+function handleModalClick(e){ if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+// ── PRICING TOGGLE ──
+let pricingMode = 'month';
+const prices = {month:{pro:39,ultra:79}, year:{pro:27,ultra:55}};
+function togglePricing(){
+  pricingMode = pricingMode==='month' ? 'year' : 'month';
+  setPricing(pricingMode);
+}
+function setPricing(mode){
+  pricingMode = mode;
+  document.getElementById('pricingToggle').className = 'toggle-switch' + (mode==='year'?' on':'');
+  document.getElementById('lblMonth').className = 'toggle-label' + (mode==='month'?' active':'');
+  document.getElementById('lblYear').className = 'toggle-label' + (mode==='year'?' active':'');
+  document.getElementById('proPrice').textContent = prices[mode].pro;
+  document.getElementById('ultraPrice').textContent = prices[mode].ultra;
+  const p = mode==='month'?'/ شهر':'/ شهر (مدفوع سنوياً)';
+  document.getElementById('proPeriod').textContent = p;
+  document.getElementById('ultraPeriod').textContent = p;
+}
+
+// ── FAQ ──
+const faqs = [
+  {q:'كيف أبدأ مشاهدة الأفلام؟',a:'سجّل حساباً مجانياً وابدأ التصفح فوراً. لمشاهدة الأفلام كاملةً اختر باقة مناسبة لك.'},
+  {q:'هل يمكنني إلغاء الاشتراك في أي وقت؟',a:'نعم، يمكنك إلغاء اشتراكك في أي وقت دون أي رسوم إضافية. يستمر الاشتراك حتى نهاية فترة الفوترة الحالية.'},
+  {q:'ما هي جودة الصورة المتاحة؟',a:'الباقة المجانية تدعم حتى 720p، باقة برو تصل لـ 1080p، وباقة ألترا تدعم 4K HDR كاملاً.'},
+  {q:'هل يمكن مشاهدة الأفلام بدون إنترنت؟',a:'نعم، يمكن لمشتركي باقة برو وألترا تحميل الأفلام للمشاهدة بدون إنترنت.'},
+  {q:'هل هناك تجربة مجانية؟',a:'نعم! نوفر 14 يوم تجريبي مجاني لباقة برو بدون الحاجة لبطاقة ائتمان.'},
+];
+const faqList = document.getElementById('faqList');
+faqs.forEach((f,i)=>{
+  faqList.innerHTML+=`
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-arrow">▼</span></button>
+      <div class="faq-a">${f.a}</div>
+    </div>`;
+});
+function toggleFaq(i){
+  document.querySelectorAll('.faq-item').forEach((el,j)=>{ if(j!==i) el.classList.remove('open'); });
+  document.getElementById(`faq${i}`).classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg, icon='✓'){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('nav');
+  nav.style.background = scrollY > 50
+    ? 'rgba(7,7,16,.97)'
+    : 'linear-gradient(to bottom,rgba(7,7,16,.97) 0%,rgba(7,7,16,.6) 80%,transparent 100%)';
+});
+
+
+// ══════════════════════════════════════════
+// 💰 WALLET SYSTEM
+// ══════════════════════════════════════════
+const wallet = {
+  balance: 0,
+  transactions: [],
+  subscription: null  // { plan, price, renewDate }
+};
+
+function walletSave(){
+  try{ localStorage.setItem('lh_wallet', JSON.stringify(wallet)); } catch{}
+}
+function walletLoad(){
+  try{
+    const d = JSON.parse(localStorage.getItem('lh_wallet')||'null');
+    if(d){ Object.assign(wallet, d); }
+  } catch{}
+}
+
+function walletAddTx(type, desc, amount){
+  wallet.transactions.unshift({
+    type, desc, amount,
+    date: new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'})
+  });
+  if(type==='in'||type==='refund') wallet.balance += amount;
+  if(type==='out') wallet.balance -= amount;
+  if(wallet.balance < 0) wallet.balance = 0;
+  walletSave();
+  updateWalletUI();
+}
+
+function updateWalletUI(){
+  const bal = wallet.balance.toFixed(2);
+  document.getElementById('walletBal').textContent = bal;
+  document.getElementById('walletNavBal').textContent = bal;
+  document.getElementById('withdrawAvail').textContent = bal;
+
+  // Show wallet btn in nav if user has account
+  if(wallet.subscription || wallet.transactions.length > 0){
+    document.getElementById('walletNavBtn').style.display = 'flex';
+  }
+
+  // Subscription section
+  const subSec = document.getElementById('walletSubSection');
+  if(wallet.subscription){
+    subSec.style.display = 'block';
+    document.getElementById('walletPlanName').textContent = 'باقة ' + wallet.subscription.plan;
+    document.getElementById('walletPlanPrice').textContent = wallet.subscription.price + ' ر.س / شهر';
+    document.getElementById('walletRenewal').textContent = wallet.subscription.renewDate;
+  } else {
+    subSec.style.display = 'none';
+  }
+
+  // Transactions list
+  const txEl = document.getElementById('walletTxList');
+  if(!wallet.transactions.length){
+    txEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:2rem;font-size:.9rem">لا توجد معاملات بعد</div>';
+    return;
+  }
+  txEl.innerHTML = wallet.transactions.slice(0,20).map(tx=>`
+    <div class="wtx-item">
+      <div class="wtx-left">
+        <div class="wtx-icon ${tx.type}">${tx.type==='in'?'⬇️':tx.type==='refund'?'↩️':'⬆️'}</div>
+        <div>
+          <div class="wtx-desc">${tx.desc}</div>
+          <div class="wtx-date">${tx.date}</div>
+        </div>
+      </div>
+      <div class="wtx-amount ${tx.type}">${tx.type==='out'?'-':'+'} ${tx.amount.toFixed(2)} ر.س</div>
+    </div>
+  `).join('');
+}
+
+function openWallet(){
+  updateWalletUI();
+  document.getElementById('walletOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeWallet(){
+  document.getElementById('walletOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openWithdraw(){
+  if(wallet.balance <= 0){ showToast('لا يوجد رصيد كافٍ للسحب','⚠️'); return; }
+  document.getElementById('withdrawSheet').classList.add('open');
+}
+function closeWithdraw(){
+  document.getElementById('withdrawSheet').classList.remove('open');
+  document.getElementById('withdrawIban').value='';
+  document.getElementById('withdrawAmt').value='';
+}
+
+function doWithdraw(){
+  const iban = document.getElementById('withdrawIban').value.trim();
+  const amt = parseFloat(document.getElementById('withdrawAmt').value);
+  if(!iban){ showToast('أدخل رقم الآيبان','⚠️'); return; }
+  if(!amt || amt <= 0){ showToast('أدخل مبلغاً صحيحاً','⚠️'); return; }
+  if(amt > wallet.balance){ showToast('المبلغ أكبر من رصيدك','⚠️'); return; }
+  walletAddTx('out', 'سحب رصيد — ' + iban.slice(-4).padStart(iban.length,'*').slice(-8), amt);
+  closeWithdraw();
+  showToast('✅ تم طلب السحب! سيصلك خلال 1-3 أيام عمل');
+}
+
+function cancelSubscription(){
+  if(!wallet.subscription){ showToast('لا يوجد اشتراك نشط','⚠️'); return; }
+  // Calculate remaining days refund (simulate 50% of monthly price back)
+  const refund = Math.round(wallet.subscription.price * 0.5 * 10) / 10;
+  const planName = wallet.subscription.plan;
+  wallet.subscription = null;
+  walletSave();
+  walletAddTx('refund', `استرداد إلغاء باقة ${planName}`, refund);
+  showToast(`تم إلغاء الاشتراك، استُرد ${refund} ر.س للمحفظة 💰`);
+}
+
+// Hook into subscribe step 3 — add balance + subscription after signup
+const _origSubGoStep3 = subGoStep3;
+function subGoStep3(){
+  _origSubGoStep3();
+  if(currentPlan !== 'مجاني'){
+    const price = parseFloat(currentPrice) || 0;
+    // Add subscription
+    const d = new Date(); d.setMonth(d.getMonth()+1);
+    wallet.subscription = {
+      plan: currentPlan,
+      price: price,
+      renewDate: d.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'})
+    };
+    // Add transaction (payment made — deduct)
+    walletAddTx('in', `اشتراك باقة ${currentPlan} — تم الدفع`, 0); // Balance stays 0 on new pay
+    walletAddTx('out', `دفع اشتراك باقة ${currentPlan}`, 0);
+    // Remove 0-amount transactions, instead just log subscription
+    wallet.transactions = wallet.transactions.filter(t=>t.amount>0);
+    walletAddTx('in', `محفظة مُفعَّلة — باقة ${currentPlan}`, 0.01); // tiny seed
+    wallet.balance = 0;
+    walletSave();
+  }
+  document.getElementById('walletNavBtn').style.display = 'flex';
+  updateWalletUI();
+}
+
+function scrollTo(sel){ document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}); }
+
+// Init
+walletLoad();
+updateWalletUI();
+
+
+let currentPlan = '';
+let currentPrice = '0';
+let selectedPayMethod = 'bank';
+
+function openSubscribeModal(plan, price){
+  currentPlan = plan;
+  currentPrice = price;
+  document.getElementById('subPlanName').textContent = plan;
+  document.getElementById('subPlanPrice').textContent = plan === 'مجاني' ? '0' : price;
+  document.getElementById('bankAmount').textContent = (plan === 'مجاني' ? '0' : price) + ' ر.س / شهر';
+  // Reset steps
+  subShowStep(1);
+  document.getElementById('subName').value='';
+  document.getElementById('subEmail').value='';
+  document.getElementById('subPhone').value='';
+  document.getElementById('subPass').value='';
+  selectPay('bank');
+  document.getElementById('subscribeOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeSubscribeModal(){
+  document.getElementById('subscribeOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function subShowStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById(`subStep${i}`).style.display = i===n?'block':'none';
+    const dot = document.getElementById(`step${i}dot`);
+    dot.className = 'sub-step' + (i<n?' done':i===n?' active':'');
+  });
+}
+
+function subGoStep2(){
+  const name = document.getElementById('subName').value.trim();
+  const email = document.getElementById('subEmail').value.trim();
+  const phone = document.getElementById('subPhone').value.trim();
+  const pass = document.getElementById('subPass').value;
+  if(!name){showToast('أدخل اسمك الكامل','⚠️');return;}
+  if(!email||!email.includes('@')){showToast('أدخل بريد إلكتروني صحيح','⚠️');return;}
+  if(!phone||phone.length<10){showToast('أدخل رقم جوال صحيح','⚠️');return;}
+  if(!pass||pass.length<8){showToast('كلمة المرور 8 أحرف على الأقل','⚠️');return;}
+  subShowStep(2);
+}
+
+function subGoStep1(){subShowStep(1);}
+
+function subGoStep3(){
+  document.getElementById('confirmName').textContent = document.getElementById('subName').value;
+  document.getElementById('confirmEmail').textContent = document.getElementById('subEmail').value;
+  document.getElementById('confirmPlan').textContent = currentPlan + ' — ' + (currentPlan==='مجاني'?'0':currentPrice) + ' ر.س';
+  subShowStep(3);
+}
+
+function selectPay(method){
+  selectedPayMethod = method;
+  ['bank','stc','apple','mada'].forEach(m=>{
+    const el = document.getElementById(`payOpt${m.charAt(0).toUpperCase()+m.slice(1)}`);
+    if(el) el.classList.remove('selected');
+  });
+  const sel = document.getElementById(`payOpt${method.charAt(0).toUpperCase()+method.slice(1)}`);
+  if(sel) sel.classList.add('selected');
+  document.getElementById('bankDetails').style.display = method==='bank'?'block':'none';
+}
+
+function copyIban(){
+  const iban = 'SA00000000000000000000';
+  navigator.clipboard?.writeText(iban).then(()=>showToast('تم نسخ الآيبان! 📋')).catch(()=>showToast('الآيبان: SA00 0000 0000 0000 0000 0000'));
+}
+
+function togglePass(inputId, btnId){
+  const inp = document.getElementById(inputId);
+  inp.type = inp.type==='password'?'text':'password';
+}
+
+
+</script>
+</body>
+</html>
